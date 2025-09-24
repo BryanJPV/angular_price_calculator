@@ -28,7 +28,8 @@
             "outputMode": "server",
             "ssr": {
               "entry": "src/server.ts"
-            }
+            },
+            "outputPath": "dist/"
           },
           "configurations": {
             "production": {
@@ -86,5 +87,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "330e22cd-ff96-44cb-83c1-5cc25c479931"
   }
 }
