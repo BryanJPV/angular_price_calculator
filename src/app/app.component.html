@@ -1,0 +1,22 @@
+<div class="p-m-4">
+  <h2>Calculadora de Servicios</h2>
+
+  <!-- Lista de productos -->
+  <app-product-list
+    [products]="products"
+    (selectProduct)="onProductSelect($event)">
+  </app-product-list>
+
+  <!-- Tabla de opciones -->
+  <app-option-table
+    *ngIf="selectedProduct"
+    [product]="selectedProduct"
+    (calculate)="onCalculate($event)">
+  </app-option-table>
+
+  <!-- Dialog con total -->
+  <app-total-dialog
+    [(visible)]="showDialog"
+    [total]="total">
+  </app-total-dialog>
+</div>

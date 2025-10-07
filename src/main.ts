@@ -1,5 +1,5 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideAnimations  } from '@angular/platform-browser/animations';
 import { providePrimeNG } from 'primeng/config';
 // Importa el preset del tema que quieras, por ejemplo Lara
 import Lara from '@primeuix/themes/lara';
@@ -8,7 +8,7 @@ import { AppComponent } from '../src/app/app.component';
 
 bootstrapApplication(AppComponent, {
   providers: [
-    provideAnimationsAsync(),
+    provideAnimations(),
     providePrimeNG({
       theme: {
         preset: Lara,

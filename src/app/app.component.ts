@@ -1,28 +1,31 @@
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { CardModule } from 'primeng/card';
-import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { PRODUCTS } from './data/products.data';
+import { Product } from './models/product.model';
+
+// Importar tus componentes hijos
+import { ProductListComponent } from './components/product-list.component';
+import { OptionTableComponent } from './components/option-table.component';
+import { TotalDialogComponent } from './components/total-dialog.component';
 
 @Component({
     selector: 'app-root',
     standalone: true,
-    imports: [ButtonModule, InputTextModule, CardModule, FormsModule], // Importación modular en standalone
-    template: `
-        <div class="p-m-4">
-            <p-card header="Ejemplo con PrimeNG + Angular Standalone" class="p-mb-3">
-                <div class="p-fluid">
-                    <input type="text" pInputText placeholder="Escribe algo..." [(ngModel)]="texto" />
-                    <button pButton type="button" label="Click Me" class="p-mt-3" (click)="onClick()"></button>
-                </div>
-            </p-card>
-        </div>
-    `
+    imports: [CommonModule, ProductListComponent, OptionTableComponent, TotalDialogComponent],
+    templateUrl: './app.component.html',
 })
 export class AppComponent {
-    texto: string = '';
+    products = PRODUCTS;
+    selectedProduct: Product | null = null;
+    showDialog = false;
+    total = 0;
 
-    onClick() {
-        alert(`Escribiste: ${this.texto || 'nada'}`);
+    onProductSelect(product: Product) {
+        this.selectedProduct = { ...product, options: product.options.map(o => ({ ...o })) };
+    }
+
+    onCalculate(total: number) {
+        this.total = total;
+        this.showDialog = true;
     }
 }
